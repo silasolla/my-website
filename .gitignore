@@ -22,8 +22,9 @@ pnpm-debug.log*
 public/_headers
 public/robots.txt
 public/.assetsignore
+public/site.webmanifest
 
-# remark-link-card cache
+# リンクカードの画像など
 public/remark-link-card/
 public/vendor/
 

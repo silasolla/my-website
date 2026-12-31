@@ -1,8 +1,8 @@
 /* ===========================================
-   remark-link-card Styles
+   remark-link-card-plus Styles
    =========================================== */
 
-.article-content a.rlc-container {
+.article-content a.remark-link-card-plus__card {
   display: flex;
   max-width: var(--width-prose);
   border: 1px solid var(--color-border);
@@ -14,11 +14,11 @@
   text-decoration: none;
 }
 
-.article-content a.rlc-container:hover {
+.article-content a.remark-link-card-plus__card:hover {
   border-color: var(--color-primary);
 }
 
-.article-content .rlc-container .rlc-info {
+.article-content .remark-link-card-plus__card .remark-link-card-plus__main {
   flex: 1;
   padding: 1.5rem 1.75rem;
   text-decoration: none;
@@ -29,7 +29,15 @@
   min-width: 0;
 }
 
-.article-content .rlc-container .rlc-title {
+.article-content .remark-link-card-plus__card .remark-link-card-plus__content {
+  display: contents;
+}
+
+.article-content .remark-link-card-plus__card .remark-link-card-plus__description:empty {
+  display: none;
+}
+
+.article-content .remark-link-card-plus__card .remark-link-card-plus__title {
   font-size: 1.2rem;
   font-weight: 600;
   color: var(--color-heading);
@@ -42,7 +50,7 @@
   -webkit-box-orient: vertical;
 }
 
-.article-content .rlc-container .rlc-description {
+.article-content .remark-link-card-plus__card .remark-link-card-plus__description {
   font-size: 0.95rem;
   color: var(--color-text-light);
   line-height: 1.5;
@@ -54,7 +62,7 @@
   -webkit-box-orient: vertical;
 }
 
-.article-content .rlc-container .rlc-url-container {
+.article-content .remark-link-card-plus__card .remark-link-card-plus__meta {
   display: flex;
   align-items: center;
   gap: 0.3rem;
@@ -63,7 +71,10 @@
   justify-content: flex-end;
 }
 
-.article-content .rlc-container .rlc-url-container img.rlc-favicon {
+.article-content
+  .remark-link-card-plus__card
+  .remark-link-card-plus__meta
+  img.remark-link-card-plus__favicon {
   width: 14px;
   height: 14px;
   min-width: 14px;
@@ -79,7 +90,10 @@
   order: 1;
 }
 
-.article-content .rlc-container .rlc-url-container .rlc-url {
+.article-content
+  .remark-link-card-plus__card
+  .remark-link-card-plus__meta
+  .remark-link-card-plus__url {
   font-size: 0.85rem;
   color: var(--color-text-light);
   overflow: hidden;
@@ -93,7 +107,7 @@
   order: 2;
 }
 
-.article-content .rlc-container .rlc-image-container {
+.article-content .remark-link-card-plus__card .remark-link-card-plus__thumbnail {
   width: 250px;
   height: 250px;
   flex-shrink: 0;
@@ -104,7 +118,10 @@
   background: var(--color-bg);
 }
 
-.article-content .rlc-container .rlc-image-container img.rlc-image {
+.article-content
+  .remark-link-card-plus__card
+  .remark-link-card-plus__thumbnail
+  img.remark-link-card-plus__image {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -118,37 +135,40 @@
    =========================================== */
 
 @media (max-width: 768px) {
-  .article-content a.rlc-container {
+  .article-content a.remark-link-card-plus__card {
     flex-direction: column;
     max-width: 380px;
     margin: 1.5rem auto;
   }
 
-  .article-content .rlc-container .rlc-image-container {
+  .article-content .remark-link-card-plus__card .remark-link-card-plus__thumbnail {
     width: 100%;
     height: 200px;
     order: -1;
   }
 
-  .article-content .rlc-container .rlc-info {
+  .article-content .remark-link-card-plus__card .remark-link-card-plus__main {
     padding: 0.875rem 1rem;
   }
 
-  .article-content .rlc-container .rlc-title {
+  .article-content .remark-link-card-plus__card .remark-link-card-plus__title {
     font-size: 0.95rem;
   }
 
-  .article-content .rlc-container .rlc-description {
+  .article-content .remark-link-card-plus__card .remark-link-card-plus__description {
     font-size: 0.8rem;
   }
 
-  .article-content .rlc-container .rlc-url-container {
+  .article-content .remark-link-card-plus__card .remark-link-card-plus__meta {
     gap: 0.25rem;
     min-height: 16px;
     justify-content: flex-end;
   }
 
-  .article-content .rlc-container .rlc-url-container img.rlc-favicon {
+  .article-content
+    .remark-link-card-plus__card
+    .remark-link-card-plus__meta
+    img.remark-link-card-plus__favicon {
     width: 12px;
     height: 12px;
     min-width: 12px;
@@ -160,7 +180,10 @@
     order: 1;
   }
 
-  .article-content .rlc-container .rlc-url-container .rlc-url {
+  .article-content
+    .remark-link-card-plus__card
+    .remark-link-card-plus__meta
+    .remark-link-card-plus__url {
     font-size: 0.75rem;
     flex-shrink: 1;
     min-width: 0;
@@ -175,34 +198,37 @@
    =========================================== */
 
 @media (max-width: 480px) {
-  .article-content a.rlc-container {
+  .article-content a.remark-link-card-plus__card {
     margin: 1rem auto;
     max-width: 340px;
   }
 
-  .article-content .rlc-container .rlc-image-container {
+  .article-content .remark-link-card-plus__card .remark-link-card-plus__thumbnail {
     height: 180px;
   }
 
-  .article-content .rlc-container .rlc-info {
+  .article-content .remark-link-card-plus__card .remark-link-card-plus__main {
     padding: 0.75rem 0.875rem;
   }
 
-  .article-content .rlc-container .rlc-title {
+  .article-content .remark-link-card-plus__card .remark-link-card-plus__title {
     font-size: 0.9rem;
   }
 
-  .article-content .rlc-container .rlc-description {
+  .article-content .remark-link-card-plus__card .remark-link-card-plus__description {
     font-size: 0.75rem;
     -webkit-line-clamp: 2;
   }
 
-  .article-content .rlc-container .rlc-url-container {
+  .article-content .remark-link-card-plus__card .remark-link-card-plus__meta {
     justify-content: flex-end;
     gap: 0.25rem;
   }
 
-  .article-content .rlc-container .rlc-url-container img.rlc-favicon {
+  .article-content
+    .remark-link-card-plus__card
+    .remark-link-card-plus__meta
+    img.remark-link-card-plus__favicon {
     width: 12px;
     height: 12px;
     min-width: 12px;
@@ -211,4 +237,3 @@
     max-height: 12px;
   }
 }
-

@@ -68,39 +68,43 @@ const externalSuffix = getTranslation(locale, 'posts.external.suffix');
             <div class="rss-links">
               <a href={rssAllPath} class="rss-link" title={rssAllText}>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                  <path
-                    d="M6.18 15.64a2.18 2.18 0 0 1 2.18 2.18C8.36 19 7.38 20 6.18 20C5 20 4 19 4 17.82a2.18 2.18 0 0 1 2.18-2.18M4 4.44A15.56 15.56 0 0 1 19.56 20h-2.83A12.73 12.73 0 0 0 4 7.27V4.44m0 5.66a9.9 9.9 0 0 1 9.9 9.9h-2.83A7.07 7.07 0 0 0 4 12.93V10.1z"
-                  ></path>
+                  <path d="M6.18 15.64a2.18 2.18 0 0 1 2.18 2.18C8.36 19 7.38 20 6.18 20C5 20 4 19 4 17.82a2.18 2.18 0 0 1 2.18-2.18M4 4.44A15.56 15.56 0 0 1 19.56 20h-2.83A12.73 12.73 0 0 0 4 7.27V4.44m0 5.66a9.9 9.9 0 0 1 9.9 9.9h-2.83A7.07 7.07 0 0 0 4 12.93V10.1z"></path>
                 </svg>
                 {showAllText}
               </a>
             </div>
-            {
-              hasCategoryFeeds && (
-                <div class="rss-categories">
-                  <a href="/rss/news.xml" class="rss-link" title={rssNewsText}>
-                    {getTagLabel(locale, 'news')}
-                  </a>
-                  <a href="/rss/tech.xml" class="rss-link" title={rssTechText}>
-                    {getTagLabel(locale, 'tech')}
-                  </a>
-                  <a href="/rss/diary.xml" class="rss-link" title={rssDiaryText}>
-                    {getTagLabel(locale, 'diary')}
-                  </a>
-                </div>
-              )
-            }
+            {hasCategoryFeeds && (
+              <div class="rss-categories">
+                <a href="/rss/news.xml" class="rss-link" title={rssNewsText}>
+                  {getTagLabel(locale, 'news')}
+                </a>
+                <a href="/rss/tech.xml" class="rss-link" title={rssTechText}>
+                  {getTagLabel(locale, 'tech')}
+                </a>
+                <a href="/rss/diary.xml" class="rss-link" title={rssDiaryText}>
+                  {getTagLabel(locale, 'diary')}
+                </a>
+              </div>
+            )}
           </div>
 
           <div class="filter-section">
             <span class="section-label">{filterByTagText}:</span>
             <div class="tag-filter-row">
-              <button class="tag-button active" data-tag="all">{showAllText}</button>
+              <button class="tag-button active" data-tag="all">
+                {showAllText}
+              </button>
             </div>
             <div class="tag-filter-row">
-              <button class="tag-button" data-tag="news">{getTagLabel(locale, 'news')}</button>
-              <button class="tag-button" data-tag="tech">{getTagLabel(locale, 'tech')}</button>
-              <button class="tag-button" data-tag="diary">{getTagLabel(locale, 'diary')}</button>
+              <button class="tag-button" data-tag="news">
+                {getTagLabel(locale, 'news')}
+              </button>
+              <button class="tag-button" data-tag="tech">
+                {getTagLabel(locale, 'tech')}
+              </button>
+              <button class="tag-button" data-tag="diary">
+                {getTagLabel(locale, 'diary')}
+              </button>
             </div>
           </div>
         </div>
@@ -121,40 +125,40 @@ const externalSuffix = getTranslation(locale, 'posts.external.suffix');
         <line x1="10" y1="14" x2="21" y2="3"></line>
       </svg>
       <span>
-        {externalPrefix}<a href={aboutWritingsPath} class="posts-external-link"
-          >{externalLinkText}</a
-        >{externalSuffix}
+        {externalPrefix}
+        <a href={aboutWritingsPath} class="posts-external-link">
+          {externalLinkText}
+        </a>
+        {externalSuffix}
       </span>
     </p>
 
-    {
-      posts.length === 0 ? (
-        <p class="no-posts">{noPostsText}</p>
-      ) : (
-        <div class="posts-list">
-          {posts.map((post) => (
-            <article class="post-item" data-tags={post.data.tags.join(',')}>
-              <a href={`${postsPath}/${post.id}/`} class="row">
-                <div class="row-meta">
-                  <time datetime={post.data.date.toISOString()}>
-                    {formatPostListDate(post.data.date)}
-                  </time>
-                  <div class="post-tags">
-                    {post.data.tags.map((tag) => (
-                      <span class="tag">{getTagLabel(locale, tag)}</span>
-                    ))}
-                  </div>
+    {posts.length === 0 ? (
+      <p class="no-posts">{noPostsText}</p>
+    ) : (
+      <div class="posts-list">
+        {posts.map((post) => (
+          <article class="post-item" data-tags={post.data.tags.join(',')}>
+            <a href={`${postsPath}/${post.id}/`} class="row">
+              <div class="row-meta">
+                <time datetime={post.data.date.toISOString()}>
+                  {formatPostListDate(post.data.date)}
+                </time>
+                <div class="post-tags">
+                  {post.data.tags.map((tag) => (
+                    <span class="tag">{getTagLabel(locale, tag)}</span>
+                  ))}
                 </div>
-                <div class="row-body">
-                  <h3 class="row-title">{post.data.title}</h3>
-                  {post.data.description && <p class="row-desc">{post.data.description}</p>}
-                </div>
-              </a>
-            </article>
-          ))}
-        </div>
-      )
-    }
+              </div>
+              <div class="row-body">
+                <h3 class="row-title">{post.data.title}</h3>
+                {post.data.description && <p class="row-desc">{post.data.description}</p>}
+              </div>
+            </a>
+          </article>
+        ))}
+      </div>
+    )}
   </article>
 </Layout>
 

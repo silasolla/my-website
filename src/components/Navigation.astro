@@ -48,15 +48,13 @@ const currentPageTitle = navItems.find((item) => item.active)?.text ?? menuTitle
   </button>
   <div class="nav-list-wrap">
     <ul class="nav-list" id="nav-list">
-      {
-        navItems.map((item) => (
-          <li>
-            <a href={item.href} class={item.active ? 'active' : ''}>
-              {item.text}
-            </a>
-          </li>
-        ))
-      }
+      {navItems.map((item) => (
+        <li>
+          <a href={item.href} class={item.active ? 'active' : ''}>
+            {item.text}
+          </a>
+        </li>
+      ))}
     </ul>
   </div>
 </nav>

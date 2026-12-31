@@ -16,31 +16,33 @@ const introSuffix = getTranslation(Astro.currentLocale, 'writings.intro.suffix')
 ---
 
 <p class="writings-intro">
-  {introPrefix}<a href={postsHref} class="writings-intro-link">{introLinkText}</a>{introSuffix}
+  {introPrefix}
+  <a href={postsHref} class="writings-intro-link">
+    {introLinkText}
+  </a>
+  {introSuffix}
 </p>
 
-{
-  items.map((category) => (
-    <section class="writing-category">
-      <h4 class="writing-category-title">{category.category}</h4>
-      <div class="row-list">
-        {category.items.map((item: WritingItem) => {
-          const RowTag = item.url ? 'a' : 'div';
-          const rowProps = item.url
-            ? { href: item.url, target: '_blank', rel: 'noopener noreferrer', class: 'row' }
-            : { class: 'row' };
+{items.map((category) => (
+  <section class="writing-category">
+    <h4 class="writing-category-title">{category.category}</h4>
+    <div class="row-list">
+      {category.items.map((item: WritingItem) => {
+        const RowTag = item.url ? 'a' : 'div';
+        const rowProps = item.url
+          ? { href: item.url, target: '_blank', rel: 'noopener noreferrer', class: 'row' }
+          : { class: 'row' };
 
-          return (
-            <RowTag {...rowProps}>
-              <div class="row-meta">{item.date}</div>
-              <div class="row-body">
-                <h4 class="row-title">{item.title}</h4>
-                {item.description && <p class="row-desc">{item.description}</p>}
-              </div>
-            </RowTag>
-          );
-        })}
-      </div>
-    </section>
-  ))
-}
+        return (
+          <RowTag {...rowProps}>
+            <div class="row-meta">{item.date}</div>
+            <div class="row-body">
+              <h4 class="row-title">{item.title}</h4>
+              {item.description && <p class="row-desc">{item.description}</p>}
+            </div>
+          </RowTag>
+        );
+      })}
+    </div>
+  </section>
+))}

@@ -90,6 +90,7 @@ ngrok の URL が変わったら `NGROK_HOST` を更新し，開発サーバー�
 - `public/_headers`: Cloudflare Workers 用の HTTP ヘッダー設定ファイルです．CSP (Content Security Policy) などに `PUBLIC_DATA_BASE_URL` の値が利用されます．
 - `public/robots.txt`: 検索エンジン向けのクロール設定ファイル．サイトマップの URL に `SITE_URL` の値が利用されます．
 - `public/.assetsignore`: Wrangler が Static Assets へアップロードしないファイルのパターンです．
+- `public/site.webmanifest`: Web アプリマニフェストです．色は `src/styles/theme.css` の値が利用されます．
 
 これにより，環境ごとに最適なヘッダーや `robots.txt` が適用されます．
 

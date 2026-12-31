@@ -9,12 +9,10 @@ const { items } = Astro.props;
 ---
 
 <div class="hobby-grid">
-  {
-    items.map((item) => (
-      <div class="hobby-cell">
-        <h5 class="hobby-name">{item.name}</h5>
-        {item.note && <p class="hobby-note">{item.note}</p>}
-      </div>
-    ))
-  }
+  {items.map((item) => (
+    <div class="hobby-cell">
+      <h5 class="hobby-name">{item.name}</h5>
+      {item.note && <p class="hobby-note">{item.note}</p>}
+    </div>
+  ))}
 </div>

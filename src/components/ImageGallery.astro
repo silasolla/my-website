@@ -26,50 +26,44 @@ const leftSideCount = getLeftSideCount(images.length);
 
 <div class="image-gallery" data-images={JSON.stringify(images)}>
   <div class="gallery-container">
-    {
-      leftSideCount > 0 && (
-        <div class="side-images left-side" style={`--columns: ${Math.ceil(leftSideCount / 2)}`}>
-          {Array.from({ length: leftSideCount }).map((_, i) => (
-            <img
-              src={images[1 + rightSideCount + i]}
-              alt={alt}
-              class="side-img"
-              data-side-index={i}
-            />
-          ))}
-        </div>
-      )
-    }
+    {leftSideCount > 0 && (
+      <div class="side-images left-side" style={`--columns: ${Math.ceil(leftSideCount / 2)}`}>
+        {Array.from({ length: leftSideCount }).map((_, i) => (
+          <img
+            src={images[1 + rightSideCount + i]}
+            alt={alt}
+            class="side-img"
+            data-side-index={i}
+          />
+        ))}
+      </div>
+    )}
 
     <div class="main-image-container">
       <img src={images[0]} alt={alt} class="main-image" />
     </div>
 
-    {
-      rightSideCount > 0 && (
-        <div class="side-images right-side" style={`--columns: ${Math.ceil(rightSideCount / 2)}`}>
-          {Array.from({ length: rightSideCount }).map((_, i) => (
-            <img src={images[1 + i]} alt={alt} class="side-img" data-side-index={i} />
-          ))}
-        </div>
-      )
-    }
-  </div>
-
-  {
-    images.length > 1 && (
-      <div class="dots-nav">
-        {images.map((_, index) => (
-          <button
-            type="button"
-            class={`dot ${index === 0 ? 'active' : ''}`}
-            data-index={index}
-            aria-label={`${imageLabel} ${index + 1}`}
-          />
+    {rightSideCount > 0 && (
+      <div class="side-images right-side" style={`--columns: ${Math.ceil(rightSideCount / 2)}`}>
+        {Array.from({ length: rightSideCount }).map((_, i) => (
+          <img src={images[1 + i]} alt={alt} class="side-img" data-side-index={i} />
         ))}
       </div>
-    )
-  }
+    )}
+  </div>
+
+  {images.length > 1 && (
+    <div class="dots-nav">
+      {images.map((_, index) => (
+        <button
+          type="button"
+          class={`dot ${index === 0 ? 'active' : ''}`}
+          data-index={index}
+          aria-label={`${imageLabel} ${index + 1}`}
+        />
+      ))}
+    </div>
+  )}
 </div>
 
 <script>

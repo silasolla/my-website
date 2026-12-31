@@ -80,9 +80,7 @@ const profileImages = [
               stroke-linecap="round"
               stroke-linejoin="round"
             >
-              <path
-                d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"
-              ></path>
+              <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"></path>
             </svg>
           </a>
         </div>
@@ -97,7 +95,9 @@ const profileImages = [
       <h3 class="section-title">About Me</h3>
       <div class="section-content">
         <div class="bio">
-          {data.bio.map((paragraph) => <p>{paragraph}</p>)}
+          {data.bio.map((paragraph) => (
+            <p>{paragraph}</p>
+          ))}
         </div>
       </div>
     </section>
@@ -123,16 +123,14 @@ const profileImages = [
       </div>
     </section>
 
-    {
-      data.talks && data.talks.length > 0 && (
-        <section class="about-section">
-          <h3 class="section-title">Talks</h3>
-          <div class="section-content">
-            <TalksSection items={data.talks} />
-          </div>
-        </section>
-      )
-    }
+    {data.talks && data.talks.length > 0 && (
+      <section class="about-section">
+        <h3 class="section-title">Talks</h3>
+        <div class="section-content">
+          <TalksSection items={data.talks} />
+        </div>
+      </section>
+    )}
 
     <section class="about-section">
       <h3 class="section-title">Certifications</h3>
@@ -141,27 +139,23 @@ const profileImages = [
       </div>
     </section>
 
-    {
-      data.misc && data.misc.length > 0 && (
-        <section class="about-section">
-          <h3 class="section-title">Misc</h3>
-          <div class="section-content">
-            <MiscSection categories={data.misc} />
-          </div>
-        </section>
-      )
-    }
+    {data.misc && data.misc.length > 0 && (
+      <section class="about-section">
+        <h3 class="section-title">Misc</h3>
+        <div class="section-content">
+          <MiscSection categories={data.misc} />
+        </div>
+      </section>
+    )}
 
-    {
-      data.hobbies && data.hobbies.length > 0 && (
-        <section class="about-section">
-          <h3 class="section-title">Hobby</h3>
-          <div class="section-content">
-            <HobbySection items={data.hobbies} />
-          </div>
-        </section>
-      )
-    }
+    {data.hobbies && data.hobbies.length > 0 && (
+      <section class="about-section">
+        <h3 class="section-title">Hobby</h3>
+        <div class="section-content">
+          <HobbySection items={data.hobbies} />
+        </div>
+      </section>
+    )}
   </article>
 </Layout>
 

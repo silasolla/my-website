@@ -38,7 +38,9 @@ const siteName = getSiteName(locale);
   <div class="post-layout">
     <header class="article-header">
       <div class="article-tags">
-        {entry.data.tags.map((tag) => <span class="tag">{getTagLabel(locale, tag)}</span>)}
+        {entry.data.tags.map((tag) => (
+          <span class="tag">{getTagLabel(locale, tag)}</span>
+        ))}
       </div>
       <h2 class="article-title">{entry.data.title}</h2>
       <time class="article-date" datetime={entry.data.date.toISOString()}>
@@ -47,11 +49,9 @@ const siteName = getSiteName(locale);
     </header>
 
     <aside class="sidebar-pc">
-      {
-        tocHeadings.length > 0 && (
-          <PostToc headings={tocHeadings} title={tocTitle} variant="sidebar" />
-        )
-      }
+      {tocHeadings.length > 0 && (
+        <PostToc headings={tocHeadings} title={tocTitle} variant="sidebar" />
+      )}
       <div class="share-section">
         <ShareButtons />
       </div>
@@ -68,7 +68,9 @@ const siteName = getSiteName(locale);
     </aside>
 
     <nav class="article-nav">
-      <a href={`${postsListHref}/`} class="back-link">{backToList}</a>
+      <a href={`${postsListHref}/`} class="back-link">
+        {backToList}
+      </a>
     </nav>
   </div>
 </Layout>

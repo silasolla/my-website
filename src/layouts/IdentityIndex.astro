@@ -41,19 +41,17 @@ const proofs = profileData.identityProofs || [];
         <p>{accountsIntro}</p>
       </div>
       <div class="links-grid">
-        {
-          proofs.map((proof) => (
-            <a
-              href={`${identityPath}/${proof.platform}/${proof.account}/signed/`}
-              class="row row--flat"
-            >
-              <div class="row-body">
-                <h4 class="row-title">{formatPlatformName(proof.platform)}</h4>
-                <p class="row-desc">@{proof.account}</p>
-              </div>
-            </a>
-          ))
-        }
+        {proofs.map((proof) => (
+          <a
+            href={`${identityPath}/${proof.platform}/${proof.account}/signed/`}
+            class="row row--flat"
+          >
+            <div class="row-body">
+              <h4 class="row-title">{formatPlatformName(proof.platform)}</h4>
+              <p class="row-desc">@{proof.account}</p>
+            </div>
+          </a>
+        ))}
       </div>
     </section>
 

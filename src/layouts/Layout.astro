@@ -106,14 +106,12 @@ const structuredData = {
     <meta name="author" content={`${profileData.nameEn} (${profileData.username})`} />
 
     {/* Robots meta tag (特別記事用) */}
-    {
-      noIndex && (
-        <>
-          <meta name="robots" content="noindex, nofollow, noarchive" />
-          <meta name="googlebot" content="noindex, nofollow" />
-        </>
-      )
-    }
+    {noIndex && (
+      <>
+        <meta name="robots" content="noindex, nofollow, noarchive" />
+        <meta name="googlebot" content="noindex, nofollow" />
+      </>
+    )}
 
     {/* Favicons */}
     {/* Apple Touch Icons (iOS Safari) */}
@@ -162,49 +160,47 @@ const structuredData = {
     <link rel="canonical" href={currentUrl} />
 
     {/* RSS Feeds (カテゴリ別フィードは日本語版のみ提供) */}
-    {
-      Astro.currentLocale === 'en' ? (
+    {Astro.currentLocale === 'en' ? (
+      <link
+        rel="alternate"
+        type="application/rss+xml"
+        title={siteTitle + ' - ' + getTranslation(Astro.currentLocale, 'rss.feed-title-suffix')}
+        href="/en/rss.xml"
+      />
+    ) : (
+      <>
         <link
           rel="alternate"
           type="application/rss+xml"
           title={siteTitle + ' - ' + getTranslation(Astro.currentLocale, 'rss.feed-title-suffix')}
-          href="/en/rss.xml"
+          href="/rss.xml"
         />
-      ) : (
-        <>
-          <link
-            rel="alternate"
-            type="application/rss+xml"
-            title={siteTitle + ' - ' + getTranslation(Astro.currentLocale, 'rss.feed-title-suffix')}
-            href="/rss.xml"
-          />
-          <link
-            rel="alternate"
-            type="application/rss+xml"
-            title={
-              siteTitle + ' - ' + getTranslation(Astro.currentLocale, 'rss.feed-title-news-suffix')
-            }
-            href="/rss/news.xml"
-          />
-          <link
-            rel="alternate"
-            type="application/rss+xml"
-            title={
-              siteTitle + ' - ' + getTranslation(Astro.currentLocale, 'rss.feed-title-tech-suffix')
-            }
-            href="/rss/tech.xml"
-          />
-          <link
-            rel="alternate"
-            type="application/rss+xml"
-            title={
-              siteTitle + ' - ' + getTranslation(Astro.currentLocale, 'rss.feed-title-diary-suffix')
-            }
-            href="/rss/diary.xml"
-          />
-        </>
-      )
-    }
+        <link
+          rel="alternate"
+          type="application/rss+xml"
+          title={
+            siteTitle + ' - ' + getTranslation(Astro.currentLocale, 'rss.feed-title-news-suffix')
+          }
+          href="/rss/news.xml"
+        />
+        <link
+          rel="alternate"
+          type="application/rss+xml"
+          title={
+            siteTitle + ' - ' + getTranslation(Astro.currentLocale, 'rss.feed-title-tech-suffix')
+          }
+          href="/rss/tech.xml"
+        />
+        <link
+          rel="alternate"
+          type="application/rss+xml"
+          title={
+            siteTitle + ' - ' + getTranslation(Astro.currentLocale, 'rss.feed-title-diary-suffix')
+          }
+          href="/rss/diary.xml"
+        />
+      </>
+    )}
 
     {/* Open Graph */}
     <meta property="og:title" content={title} />
@@ -229,7 +225,6 @@ const structuredData = {
 
     {/* Structured Data (JSON-LD) for Person */}
     <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)} />
-
     {/* Theme initialization script (runs before page renders to prevent flash) */}
     <script is:inline>
       const getThemePreference = () => {
@@ -254,15 +249,13 @@ const structuredData = {
       });
     </script>
   </head>
-  <body {...isDev ? { 'data-dev': 'true', 'data-image-base': imageBaseUrl } : {}}>
-    {
-      math && (
-        <>
-          <link rel="stylesheet" href="/vendor/katex-compat.css" />
-          <link rel="stylesheet" href="/vendor/katex.min.css" />
-        </>
-      )
-    }
+  <body {...(isDev ? { 'data-dev': 'true', 'data-image-base': imageBaseUrl } : {})}>
+    {math && (
+      <>
+        <link rel="stylesheet" href="/vendor/katex-compat.css" />
+        <link rel="stylesheet" href="/vendor/katex.min.css" />
+      </>
+    )}
     <Header mobileBg={mobileBg} tabletBg={tabletBg} desktopBg={desktopBg} />
     <main class="main-content">
       <div class="container">
