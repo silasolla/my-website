@@ -1,0 +1,42 @@
+---
+title: '関数型まつり 2026 と OCaml Meeting 2026 in Tokyo に登壇していました (遅延報告)'
+date: 2026-12-31
+tags: ['news']
+description: '7 月に Standard ML の Definition について，8 月に OCaml のコンテナアプリケーションを Cloud Run にデプロイした話について発表していました．スライドを公開しています．'
+---
+
+import Slide from '@/components/Slide.astro';
+
+今さらになりますが，7 月と 8 月に関数型プログラミングのイベントで登壇しました．
+
+(深い考察記事を書こうと無理をしてお知らせが滞ってしまっていたので，年末の大掃除を兼ねて取り急ぎご報告まで．)
+
+## 関数型まつり 2026
+
+7 月 12 日に，Standard ML の操作的意味論について 50 分ほど話しました．Standard ML の仕様がどのように定義されているのかから始まって，現代のソフトウェア開発にも絡めながら考察していました．
+
+イベント詳細：[関数型まつり 2026](https://2026.fp-matsuri.org/) ([プロポーザル](https://fortee.jp/2026fp-matsuri/proposal/5fe03d91-00cc-476f-bfc3-073c6f44aa91))
+
+<Slide
+  src="https://doc.silasol.la/talks/2026-07-12_fp-matsuri/slides.pdf"
+  title='2026 年に読む "The Definition of Standard ML" 〜 現代の堅牢なソフトウェア設計の源流として'
+/>
+
+昨年は当日の会場スタッフとして参加したのですが，今年はコアスタッフとして CfP などの準備から関わっていました．
+
+即席ではありますが，[SML のハンズオン資料](https://github.com/fp-matsuri/fp-in-scala-exercises/tree/main/fp-in-sml)も用意していました．(Functional Programming in Scala の演習を Standard ML でやっていくもの．)
+
+## OCaml Meeting 2026 in Tokyo
+
+8 月 22 日に，OCaml で実装したコンテナアプリケーションを Cloud Run で動かす話をしました．
+
+イベント詳細：[OCaml Meeting 2026 in Tokyo](https://ocamljp.connpass.com/event/391765/)
+
+<Slide
+  src="https://doc.silasol.la/talks/2026-08-22_ocaml-meeting/slides.pdf"
+  title="モジュールシステムで組み立てる Cloud Run アプリケーション"
+/>
+
+モジュールシステムを活かした HTTP サーバ (cohttp-eio を利用) の設計から，コンテナイメージの構築やライブラリの依存管理まで，実際の商用基盤に載せようとしてハマったところなどを含めて話しました．
+
+聴きに来てくださった皆さま，運営の皆さま，ありがとうございました．

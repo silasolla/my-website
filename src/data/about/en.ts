@@ -113,6 +113,7 @@ export const aboutDataEn: AboutData = {
       eventUrl: 'https://ocamljp.connpass.com/event/391765/',
       date: '2026-08-22',
       slideUrl: 'https://doc.silasol.la/talks/2026-08-22_ocaml-meeting/slides.pdf',
+      postSlug: '2026-12-31-01_fp-matsuri-and-ocaml-meeting',
       description:
         'Spoke at an OCaml community event. Wrote a program in OCaml that calls an LLM API and deployed it on Cloud Run as an HTTP server built with Eio. Beyond the design built around the module system, the talk also covers building the container image and managing library dependencies.',
     },
@@ -123,6 +124,7 @@ export const aboutDataEn: AboutData = {
       eventUrl: 'https://2026.fp-matsuri.org/',
       date: '2026-07-12',
       slideUrl: 'https://doc.silasol.la/talks/2026-07-12_fp-matsuri/slides.pdf',
+      postSlug: '2026-12-31-01_fp-matsuri-and-ocaml-meeting',
       description:
         'A functional programming conference. I participated as both a core staff member and a speaker. This talk is an attempt to explore insights for software development from the formal specification of Standard ML.',
     },

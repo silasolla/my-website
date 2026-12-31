@@ -111,6 +111,7 @@ export const aboutDataJa: AboutData = {
       eventUrl: 'https://ocamljp.connpass.com/event/391765/',
       date: '2026-08-22',
       slideUrl: 'https://doc.silasol.la/talks/2026-08-22_ocaml-meeting/slides.pdf',
+      postSlug: '2026-12-31-01_fp-matsuri-and-ocaml-meeting',
       description:
         'OCaml のコミュニティイベントに登壇しました．LLM の API を呼ぶプログラムを OCaml で書いて，Eio による HTTP サーバとして Cloud Run にデプロイした話です．モジュールシステムによる設計に加えて，コンテナイメージの構築やライブラリの依存管理についても触れています．',
     },
@@ -121,6 +122,7 @@ export const aboutDataJa: AboutData = {
       eventUrl: 'https://2026.fp-matsuri.org/',
       date: '2026-07-12',
       slideUrl: 'https://doc.silasol.la/talks/2026-07-12_fp-matsuri/slides.pdf',
+      postSlug: '2026-12-31-01_fp-matsuri-and-ocaml-meeting',
       description:
         '関数型プログラミングのカンファレンスです．コアスタッフおよび登壇者としての参加でした．Standard ML の形式的な仕様から，ソフトウェア開発におけるヒントを探る試みです．',
     },
@@ -132,7 +134,7 @@ export const aboutDataJa: AboutData = {
       slideUrl: 'https://doc.silasol.la/talks/2026-06-13_lambda-kansai/slides.pdf',
       postSlug: '2026-06-14-01_sml-type-class',
       description:
-        '大阪に行って Haskell の型クラスや Monad を Standaed ML でやろうとする話をしてきました．',
+        '大阪に行って Haskell の型クラスや Monad を Standard ML でやろうとする話をしてきました．',
     },
     {
       title: '先達もすなる仕様駆動といふものを、オタクもしてみむとてするなり。',
