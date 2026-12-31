@@ -158,7 +158,6 @@ export const aboutDataJa: AboutData = {
   certifications: [
     {
       category: 'Google Cloud',
-      note: '2026-02-14: 全冠しました！',
       items: [
         {
           name: 'Professional Cloud Architect',
