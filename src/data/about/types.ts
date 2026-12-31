@@ -47,6 +47,14 @@ export interface TalkItem {
   description?: string;
 }
 
+export interface AwardItem {
+  title: string;
+  issuer: string;
+  url: string;
+  date: string;
+  description?: string;
+}
+
 export interface HobbyItem {
   name: string;
   note?: string;
@@ -69,6 +77,7 @@ export interface AboutData {
   educations: EducationItem[];
   writings: WritingCategory[];
   talks?: TalkItem[];
+  awards: AwardItem[];
   certifications: CertificationCategory[];
   misc?: MiscCategory[];
   hobbies?: HobbyItem[];

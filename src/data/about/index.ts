@@ -5,6 +5,7 @@ export type {
   WritingItem,
   WritingCategory,
   TalkItem,
+  AwardItem,
   CertificationItem,
   CertificationCategory,
   HobbyItem,

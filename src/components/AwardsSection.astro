@@ -1,0 +1,22 @@
+---
+import type { AwardItem } from '../data/about';
+
+interface Props {
+  items: AwardItem[];
+}
+
+const { items } = Astro.props;
+---
+
+<div class="row-list">
+  {items.map((item) => (
+    <a href={item.url} target="_blank" rel="noopener noreferrer" class="row">
+      <div class="row-meta">{item.date}</div>
+      <div class="row-body">
+        <h4 class="row-title">{item.title}</h4>
+        <p class="row-sub">{item.issuer}</p>
+        {item.description && <p class="row-desc">{item.description}</p>}
+      </div>
+    </a>
+  ))}
+</div>

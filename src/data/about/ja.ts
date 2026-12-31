@@ -145,6 +145,16 @@ export const aboutDataJa: AboutData = {
         '職場で開催された勉強会です．仕様駆動開発を実務としてやっていて感じたことを話しました．',
     },
   ],
+  awards: [
+    {
+      title: 'Google Cloud Partner Top Engineer 2027',
+      issuer: 'Google Cloud Japan',
+      url: 'https://cloud.google.com/blog/ja/topics/partners/announcing-the-winners-of-the-google-cloud-partner-top-engineer-2027-award-program',
+      date: '2026-11-25',
+      description:
+        'Google Cloud のパートナー企業に所属するエンジニアを表彰するアワードです．認定資格の保有数，技術の普及，案件やソリューション開発への貢献をもとに選出されます．General カテゴリで受賞しました．',
+    },
+  ],
   certifications: [
     {
       category: 'Google Cloud',

@@ -42,6 +42,7 @@ Markdown/MDX によって記事を管理します．
 │   │   ├── EducationSection.astro
 │   │   ├── WritingsSection.astro
 │   │   ├── TalksSection.astro
+│   │   ├── AwardsSection.astro
 │   │   ├── CertificationSection.astro
 │   │   ├── MiscSection.astro
 │   │   ├── HobbySection.astro

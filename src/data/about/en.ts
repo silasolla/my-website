@@ -147,6 +147,16 @@ export const aboutDataEn: AboutData = {
         'Spoke at the meetup hosted by 3-shake Inc., sharing my reflections on adopting spec-driven development in real-world projects.',
     },
   ],
+  awards: [
+    {
+      title: 'Google Cloud Partner Top Engineer 2027',
+      issuer: 'Google Cloud Japan',
+      url: 'https://cloud.google.com/blog/ja/topics/partners/announcing-the-winners-of-the-google-cloud-partner-top-engineer-2027-award-program',
+      date: '2026-11-25',
+      description:
+        'An award program recognizing engineers at Google Cloud partner companies, based on certifications held, sharing technical knowledge, and contributions to client projects and solution development. Selected in the General category.',
+    },
+  ],
   certifications: [
     {
       category: 'Google Cloud',

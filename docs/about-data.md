@@ -130,6 +130,28 @@ talks: [
 - `postSlug`: サイト内の関連記事のスラッグ (オプション) - 指定すると「記事」へのリンクが表示される
 - `description`: 登壇内容の説明 (オプション)
 
+### 3.6. 受賞 (Awards) を追加
+
+```typescript
+awards: [
+  {
+    title: 'ひよこ大賞 2025',
+    issuer: 'ひよこ協会',
+    url: 'https://example.com/award',
+    date: '2025-01-01',
+    description: '優れたひよこに贈られる賞です．',
+  },
+];
+```
+
+**フィールド説明：**
+
+- `title`: 賞の名前 (必須)
+- `issuer`: 主催者 (必須)
+- `url`: 受賞発表の URL (必須)
+- `date`: 発表日 (必須)
+- `description`: 賞の説明 (オプション)
+
 ### 4. 資格 (Certifications) を追加
 
 ```typescript
@@ -241,6 +263,7 @@ hobbies: [
 - `EducationSection.astro`: 学歴
 - `WritingsSection.astro`: 著作 (カード)
 - `TalksSection.astro`: 登壇 (カード)
+- `AwardsSection.astro`: 受賞 (カード)
 - `CertificationSection.astro`: 資格 (カード)
 - `MiscSection.astro`: その他 (カード)
 - `HobbySection.astro`: 趣味 (タグ)
