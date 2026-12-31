@@ -11,8 +11,7 @@ import githubDark from '@shikijs/themes/github-dark';
 import { remarkImageUrl } from './src/plugins/remark-image-url.mjs';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
-import remarkLinkCard from 'remark-link-card';
-import { rehypeLinkCardTarget } from './src/plugins/rehype-link-card-target.mjs';
+import remarkLinkCard from 'remark-link-card-plus';
 import { rehypeLinkCardAssets } from './src/plugins/rehype-link-card-assets.mjs';
 import { rehypeExternalLinks } from './src/plugins/rehype-external-links.mjs';
 import { slidePdfProxyPlugin } from './src/plugins/vite-slide-pdf-proxy.mjs';
@@ -108,7 +107,7 @@ export default defineConfig({
           },
         ],
       ],
-      rehypePlugins: [rehypeKatex, rehypeLinkCardTarget, rehypeLinkCardAssets, rehypeExternalLinks],
+      rehypePlugins: [rehypeKatex, rehypeLinkCardAssets, rehypeExternalLinks],
       remarkRehype: {
         footnoteLabel: '脚注',
       },

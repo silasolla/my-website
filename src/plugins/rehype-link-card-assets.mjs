@@ -61,9 +61,9 @@ export function rehypeLinkCardAssets() {
       if (node.tagName !== 'img' || !className) {
         return;
       }
-      const isImage = className.includes('rlc-image');
+      const isImage = className.includes('remark-link-card-plus__image');
       if (
-        (isImage || className.includes('rlc-favicon')) &&
+        (isImage || className.includes('remark-link-card-plus__favicon')) &&
         /^https?:\/\//.test(node.properties.src)
       ) {
         targets.push({ node, remove: isImage ? parent : node });

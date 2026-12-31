@@ -19,7 +19,7 @@
 
 `textView.ts` は `render(entry)` を使わず，`entry.body` (MDX の生ソース) を `createMarkdownProcessor` で組んだ独立したプロセッサに通します．
 
-`astro.config.mjs` の `markdown.processor` はサイト全体で共有されるため，ルート単位でプラグインを切り替えられません．独立したプロセッサに通すことで，KaTeX / remark-link-card / Shiki を経由せず，数式は `$...$` のソースのまま，リンクカードは素のリンクとして出ます．
+`astro.config.mjs` の `markdown.processor` はサイト全体で共有されるため，ルート単位でプラグインを切り替えられません．独立したプロセッサに通すことで，KaTeX / remark-link-card-plus / Shiki を経由せず，数式は `$...$` のソースのまま，リンクカードは素のリンクとして出ます．
 
 この分離により，`astro.config.mjs` に rehype プラグインを追加してもテキスト版は影響を受けません．逆に，テキスト版の出力を変えたい場合に `astro.config.mjs` を触っても効果がありません．
 
