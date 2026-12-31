@@ -61,6 +61,13 @@ const devAllowedHosts = [
   ...(NGROK_HOST ? [NGROK_HOST] : []),
 ];
 
+// remark-link-card-plus は外部ページ由来の URL をエスケープせず src に埋め込む
+/** @param {string | undefined} value @param {URL} base */
+const toHttpHref = (value, base) => {
+  const url = value && URL.canParse(value, base) ? new URL(value, base) : undefined;
+  return url?.protocol.startsWith('http') ? url.href.replaceAll('"', '&quot;') : undefined;
+};
+
 // https://astro.build/config
 export default defineConfig({
   site: SITE_URL,
@@ -104,6 +111,12 @@ export default defineConfig({
           {
             cache: false,
             shortenUrl: true,
+            /** @param {import('remark-link-card-plus').OgData} og @param {URL} url */
+            ogTransformer: (og, url) => ({
+              ...og,
+              faviconUrl: toHttpHref(og.faviconUrl, url),
+              imageUrl: toHttpHref(og.imageUrl, url),
+            }),
           },
         ],
       ],

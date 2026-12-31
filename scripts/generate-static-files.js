@@ -46,6 +46,10 @@ const headersContent = `# Cloudflare Workers 用のセキュリティヘッダ�
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
 
+# 外部サイトから取得した SVG を直接開いてもスクリプトを動かさない
+/remark-link-card/*
+  Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; sandbox
+
 # ビルド済み画像・フォント (Astro が生成)
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
