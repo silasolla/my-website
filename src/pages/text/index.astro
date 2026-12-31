@@ -13,13 +13,11 @@ const sortedPosts = sortPosts(allPosts);
 <TextPage title={`テキスト版 - ${getSiteTitle('ja')}`}>
   <h1>記事</h1>
   <ul>
-    {
-      sortedPosts.map((post) => (
-        <li>
-          {formatPostListDate(post.data.date)} [{post.data.tags.join(', ')}]{' '}
-          <a href={`/text/posts/${post.id}/`}>{post.data.title}</a>
-        </li>
-      ))
-    }
+    {sortedPosts.map((post) => (
+      <li>
+        {formatPostListDate(post.data.date)} [{post.data.tags.join(', ')}]{' '}
+        <a href={`/text/posts/${post.id}/`}>{post.data.title}</a>
+      </li>
+    ))}
   </ul>
 </TextPage>

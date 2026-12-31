@@ -25,26 +25,26 @@ const description =
 
 <Layout title={`${pageTitle} - ${siteName}`} description={description}>
   <article class="links-page">
-    {
-      data.sections.map((section) => (
-        <section class="links-section">
-          <h2 class="section-title">{section.title}</h2>
-          <div class="links-grid">
-            {section.items.map((link) => (
-              <a href={link.url} class="row row--flat" target="_blank" rel="noopener noreferrer">
-                <div class="row-body">
-                  <h3 class="row-title">{link.name}</h3>
-                  {link.description && <p class="row-desc">{link.description}</p>}
-                </div>
-              </a>
-            ))}
-          </div>
-        </section>
-      ))
-    }
+    {data.sections.map((section) => (
+      <section class="links-section">
+        <h2 class="section-title">{section.title}</h2>
+        <div class="links-grid">
+          {section.items.map((link) => (
+            <a href={link.url} class="row row--flat" target="_blank" rel="noopener noreferrer">
+              <div class="row-body">
+                <h3 class="row-title">{link.name}</h3>
+                {link.description && <p class="row-desc">{link.description}</p>}
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
+    ))}
 
     <section class="links-note">
-      {data.notes.map((note) => <p>{note}</p>)}
+      {data.notes.map((note) => (
+        <p>{note}</p>
+      ))}
     </section>
   </article>
 </Layout>

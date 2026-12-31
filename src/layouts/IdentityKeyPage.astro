@@ -23,11 +23,9 @@ const intro = getTranslation(locale, 'identity.key.intro', { name });
         <p>{intro}</p>
       </div>
 
-      {
-        profileData.pgpKeyUrl && (
-          <SignedTextViewer textUrl={profileData.pgpKeyUrl} textareaClass="pgp-key" />
-        )
-      }
+      {profileData.pgpKeyUrl && (
+        <SignedTextViewer textUrl={profileData.pgpKeyUrl} textareaClass="pgp-key" />
+      )}
     </section>
   </article>
 </Layout>

@@ -29,92 +29,86 @@ const viewAllText = getTranslation(locale, 'home.view-all');
 
 <Layout title={`${pageTitle} - ${siteName}`}>
   <div class="home-page">
-    {
-      pinnedPosts.length > 0 && (
-        <section class="pinned-section">
-          <h2 class="section-title pinned-title">{pinnedTitle}</h2>
+    {pinnedPosts.length > 0 && (
+      <section class="pinned-section">
+        <h2 class="section-title pinned-title">{pinnedTitle}</h2>
 
-          <ul class="posts-list">
-            {pinnedPosts.map((post) => (
-              <li class={`post-item ${post.data.important ? 'important-post' : ''}`}>
-                <a href={`${postsPath}/${post.id}/`} class="row">
-                  <div class="row-meta">
-                    <time datetime={post.data.date.toISOString()}>
-                      {formatPostListDate(post.data.date)}
-                    </time>
-                    {post.data.important && <span class="important-badge">{importantBadge}</span>}
-                    <div class="post-tags">
-                      {post.data.tags.map((tag) => (
-                        <span class="tag">{getTagLabel(locale, tag)}</span>
-                      ))}
-                    </div>
+        <ul class="posts-list">
+          {pinnedPosts.map((post) => (
+            <li class={`post-item ${post.data.important ? 'important-post' : ''}`}>
+              <a href={`${postsPath}/${post.id}/`} class="row">
+                <div class="row-meta">
+                  <time datetime={post.data.date.toISOString()}>
+                    {formatPostListDate(post.data.date)}
+                  </time>
+                  {post.data.important && <span class="important-badge">{importantBadge}</span>}
+                  <div class="post-tags">
+                    {post.data.tags.map((tag) => (
+                      <span class="tag">{getTagLabel(locale, tag)}</span>
+                    ))}
                   </div>
-                  <div class="row-body">
-                    <h3 class="row-title">{post.data.title}</h3>
-                    {post.data.description && <p class="row-desc">{post.data.description}</p>}
-                  </div>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )
-    }
+                </div>
+                <div class="row-body">
+                  <h3 class="row-title">{post.data.title}</h3>
+                  {post.data.description && <p class="row-desc">{post.data.description}</p>}
+                </div>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
 
     <section class="home-section">
       <h2 class="section-title">{latestTitle}</h2>
 
-      {
-        latestPosts.length === 0 ? (
-          <p class="no-posts">{noPostsText}</p>
-        ) : (
-          <ul class="posts-list">
-            {latestPosts.map((post) => (
-              <li class="post-item">
-                <a href={`${postsPath}/${post.id}/`} class="row">
-                  <div class="row-meta">
-                    <time datetime={post.data.date.toISOString()}>
-                      {formatPostListDate(post.data.date)}
-                    </time>
-                    <div class="post-tags">
-                      {post.data.tags.map((tag) => (
-                        <span class="tag">{getTagLabel(locale, tag)}</span>
-                      ))}
-                    </div>
+      {latestPosts.length === 0 ? (
+        <p class="no-posts">{noPostsText}</p>
+      ) : (
+        <ul class="posts-list">
+          {latestPosts.map((post) => (
+            <li class="post-item">
+              <a href={`${postsPath}/${post.id}/`} class="row">
+                <div class="row-meta">
+                  <time datetime={post.data.date.toISOString()}>
+                    {formatPostListDate(post.data.date)}
+                  </time>
+                  <div class="post-tags">
+                    {post.data.tags.map((tag) => (
+                      <span class="tag">{getTagLabel(locale, tag)}</span>
+                    ))}
                   </div>
-                  <div class="row-body">
-                    <h3 class="row-title">{post.data.title}</h3>
-                    {post.data.description && <p class="row-desc">{post.data.description}</p>}
-                  </div>
-                </a>
-              </li>
-            ))}
-          </ul>
-        )
-      }
+                </div>
+                <div class="row-body">
+                  <h3 class="row-title">{post.data.title}</h3>
+                  {post.data.description && <p class="row-desc">{post.data.description}</p>}
+                </div>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
 
-      {
-        regularPosts.length > latestPosts.length && (
-          <div class="view-all-wrapper">
-            <a href={`${postsPath}/`} class="view-all-link">
-              {viewAllText}
-              <svg
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <line x1="5" y1="12" x2="19" y2="12" />
-                <polyline points="12 5 19 12 12 19" />
-              </svg>
-            </a>
-          </div>
-        )
-      }
+      {regularPosts.length > latestPosts.length && (
+        <div class="view-all-wrapper">
+          <a href={`${postsPath}/`} class="view-all-link">
+            {viewAllText}
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="12 5 19 12 12 19" />
+            </svg>
+          </a>
+        </div>
+      )}
     </section>
   </div>
 </Layout>

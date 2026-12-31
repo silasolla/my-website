@@ -33,36 +33,34 @@ function resolveLinks(item: TalkItem) {
 ---
 
 <div class="row-list">
-  {
-    items.map((item) => {
-      const { primary, rest } = resolveLinks(item);
-      const externalAttrs = { target: '_blank', rel: 'noopener noreferrer' };
+  {items.map((item) => {
+    const { primary, rest } = resolveLinks(item);
+    const externalAttrs = { target: '_blank', rel: 'noopener noreferrer' };
 
-      return (
-        <article class="row">
-          <div class="row-meta">{item.date}</div>
-          <div class="row-body">
-            {primary ? (
-              <a href={primary.href} class="row-title" {...(primary.external ? externalAttrs : {})}>
-                {item.title}
-              </a>
-            ) : (
-              <h4 class="row-title">{item.title}</h4>
-            )}
-            <p class="row-sub">{item.event}</p>
-            {item.description && <p class="row-desc">{item.description}</p>}
-            {rest.length > 0 && (
-              <div class="row-actions">
-                {rest.map((link) => (
-                  <a href={link.href} class="row-action" {...(link.external ? externalAttrs : {})}>
-                    {link.label}
-                  </a>
-                ))}
-              </div>
-            )}
-          </div>
-        </article>
-      );
-    })
-  }
+    return (
+      <article class="row">
+        <div class="row-meta">{item.date}</div>
+        <div class="row-body">
+          {primary ? (
+            <a href={primary.href} class="row-title" {...(primary.external ? externalAttrs : {})}>
+              {item.title}
+            </a>
+          ) : (
+            <h4 class="row-title">{item.title}</h4>
+          )}
+          <p class="row-sub">{item.event}</p>
+          {item.description && <p class="row-desc">{item.description}</p>}
+          {rest.length > 0 && (
+            <div class="row-actions">
+              {rest.map((link) => (
+                <a href={link.href} class="row-action" {...(link.external ? externalAttrs : {})}>
+                  {link.label}
+                </a>
+              ))}
+            </div>
+          )}
+        </div>
+      </article>
+    );
+  })}
 </div>
