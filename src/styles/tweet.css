@@ -9,3 +9,8 @@
 .tweet-container .twitter-tweet {
   margin: 0;
 }
+
+/* 埋め込み側が color-scheme を宣言しておらず，dark を継承すると iframe の背景が白く塗られる */
+.tweet-container iframe {
+  color-scheme: light;
+}
